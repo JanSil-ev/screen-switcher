@@ -1,0 +1,127 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #f4f7fb;
+  background: transparent;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  display: block;
+}
+
+.widget {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: flex-start;
+  background: transparent;
+}
+
+.panel {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+  background: rgba(8, 10, 15, 0.84);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.mode-list {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.mode-button {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: rgba(239, 244, 250, 0.76);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.mode-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.mode-button:active {
+  transform: scale(0.94);
+}
+
+.mode-button.active {
+  color: #7cf2df;
+  background: rgba(76, 222, 201, 0.12);
+}
+
+.mode-button.active::after {
+  position: absolute;
+  bottom: -5px;
+  width: 14px;
+  height: 2px;
+  border-radius: 4px;
+  background: #54e6d0;
+  box-shadow: 0 0 10px rgba(84, 230, 208, 0.6);
+  content: "";
+}
+
+.mode-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.mode-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
